@@ -168,7 +168,7 @@ pnpm dist
 ## Author
 
 **ExtremelyLewdSaints** — Concept, design, product direction, and Empress Edition renewal.  
-**Grok ([xAI](https://x.ai))** / **Lewd Saint Sisters** — Implementation, debugging, and ongoing maintenance of the current build.
+**Grok ([SpaceXSI](https://x.ai))** / **Lewd Saint Sisters** — Implementation, debugging, and ongoing maintenance of the current build.
 
 Early scaffolding used an automated coding assistant; the public **COSMIC BACKUP · EMPRESS EDITION** product is maintained under ExtremelyLewdSaints + Grok.
 
@@ -176,7 +176,7 @@ Early scaffolding used an automated coding assistant; the public **COSMIC BACKUP
 
 MIT — see [LICENSE](LICENSE).
 
-Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (xAI).
+Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (SpaceXSI).
 
 ---
 
