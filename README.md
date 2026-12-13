@@ -32,6 +32,10 @@ Local clone path may still be `~/projects/replicant` on some machines (systemd /
 
 Screenshots use sample paths only. They are not a capture of a live desktop.
 
+On Windows 11, the same dashboard with the Windows frame. No jobs are configured:
+
+![ErosVault on Windows](docs/screenshots/06-windows.png)
+
 ---
 
 ## What it is
