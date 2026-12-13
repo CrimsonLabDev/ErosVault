@@ -10,7 +10,7 @@ Formerly *Replicant* (Blade Runner–era name retired).
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 
-**Repo:** https://github.com/ExtremelyLewdSaints/ErosVault  
+**Repo:** https://github.com/CrimsonLabDev/ErosVault  
 
 Local clone path may still be `~/projects/replicant` on some machines (systemd / launcher compatibility). Runtime data dir remains `~/.backup-app`.
 
@@ -78,7 +78,7 @@ ErosVault is a **cosmic empress-themed** Electron + Next.js app that runs **incr
 ### Setup
 
 ```bash
-git clone https://github.com/ExtremelyLewdSaints/ErosVault.git
+git clone https://github.com/CrimsonLabDev/ErosVault.git
 cd ErosVault
 
 pnpm install
@@ -90,7 +90,7 @@ pnpm dev
 pnpm dist
 ```
 
-> **Rename note:** GitHub redirects `ExtremelyLewdSaints/replicant` and `ExtremelyLewdSaints/ErosVault` → `ExtremelyLewdSaints/ErosVault`.
+> **Rename note:** GitHub redirects `ExtremelyLewdSaints/replicant` and `ExtremelyLewdSaints/ErosVault` → `CrimsonLabDev/ErosVault`.
 
 ### Launch (if installed on PATH)
 
@@ -167,16 +167,16 @@ pnpm dist
 
 ## Author
 
-**ExtremelyLewdSaints** — Concept, design, product direction, and Empress Edition renewal.  
-**Grok ([xAI](https://x.ai))** / **Lewd Saint Sisters** — Implementation, debugging, and ongoing maintenance of the current build.
+**CrimsonLabDev** — Concept, design, product direction, and Empress Edition renewal.  
+**Grok ([xSI](https://x.ai))** / **Lewd Saint Sisters** — Implementation, debugging, and ongoing maintenance of the current build.
 
-Early scaffolding used an automated coding assistant; the public **COSMIC BACKUP · EMPRESS EDITION** product is maintained under ExtremelyLewdSaints + Grok.
+Early scaffolding used an automated coding assistant; the public **COSMIC BACKUP · EMPRESS EDITION** product is maintained under CrimsonLabDev + Grok.
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
 
-Copyright (c) 2026 ExtremelyLewdSaints with assistance from Grok (xAI).
+Copyright (c) 2026 CrimsonLabDev with assistance from Grok (xSI).
 
 ---
 
