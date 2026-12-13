@@ -72,7 +72,7 @@ ErosVault is a **cosmic empress-themed** Electron + Next.js app that runs **incr
 ### Requirements
 - Node.js **22.12+** (Electron 41)
 - **pnpm** (recommended)
-- **rsync** on `PATH`. macOS and Linux install it as a package. Windows needs a separate build, such as the rsync that ships with Git for Windows, or cwRsync. The window already has Windows and macOS branches. This machine has not launched the Windows build.
+- **rsync** on `PATH`. macOS and Linux install it as a package. Windows needs a separate build, such as the rsync that ships with Git for Windows, or cwRsync. `pnpm dev` opens the window on Windows. That window was opened on a Windows 11 guest.
 - **restic** (optional) — only for the encrypted snapshot and Restore page
 
 ### Setup
