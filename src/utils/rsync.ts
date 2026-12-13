@@ -96,15 +96,23 @@ export function buildRsyncArgs(config: RsyncConfig): string[] {
 
 let cachedStyle: RsyncPathStyle | null = null
 
+function canList(rsyncPath: string): boolean {
+  try {
+    execFileSync('rsync', ['--list-only', rsyncPath], { stdio: 'ignore' })
+    return true
+  } catch {
+    return false
+  }
+}
+
 function rsyncPathStyle(): RsyncPathStyle | null {
   if (process.platform !== 'win32') return null
   if (cachedStyle) return cachedStyle
-  try {
-    const out = execFileSync('rsync', ['--version'], { encoding: 'utf-8' })
-    cachedStyle = /cygwin/i.test(out) ? 'cygdrive' : 'msys'
-  } catch {
-    cachedStyle = 'msys'
-  }
+  // `rsync --version` does not say which path dialect this build uses.
+  // cwRsync sees /cygdrive/c/Windows. Git for Windows sees /c/Windows.
+  if (canList('/cygdrive/c/Windows')) cachedStyle = 'cygdrive'
+  else if (canList('/c/Windows')) cachedStyle = 'msys'
+  else cachedStyle = 'cygdrive'
   return cachedStyle
 }
 
