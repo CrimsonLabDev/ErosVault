@@ -16,10 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
+      - name: Watch root
+        run: node --test scripts/test-watch-root.cjs
+
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 11
 
       - name: Setup Node.js
         uses: actions/setup-node@v3
