@@ -1,8 +1,10 @@
+import { execFileSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 import type { RsyncConfig, RsyncProgress, ValidationResult } from '../renderer/lib/types'
 import { DEFAULT_EXCLUSIONS } from '../shared/constants'
 import { sanitizeExcludePatterns } from '../shared/validation'
+import { windowsPathForRsync, type RsyncPathStyle } from './rsync-path'
 
 export function validatePaths(sourceDir: string, destDir: string): ValidationResult {
   const errors: string[] = []
@@ -85,9 +87,32 @@ export function buildRsyncArgs(config: RsyncConfig): string[] {
     }
   }
 
-  const source = config.sourceDir.endsWith('/') ? config.sourceDir : `${config.sourceDir}/`
-  args.push(source, config.destDir)
+  const sourceRaw = toRsyncPath(config.sourceDir)
+  const destRaw = toRsyncPath(config.destDir)
+  const source = sourceRaw.endsWith('/') ? sourceRaw : `${sourceRaw}/`
+  args.push(source, destRaw)
   return args
+}
+
+let cachedStyle: RsyncPathStyle | null = null
+
+function rsyncPathStyle(): RsyncPathStyle | null {
+  if (process.platform !== 'win32') return null
+  if (cachedStyle) return cachedStyle
+  try {
+    const out = execFileSync('rsync', ['--version'], { encoding: 'utf-8' })
+    cachedStyle = /cygwin/i.test(out) ? 'cygdrive' : 'msys'
+  } catch {
+    cachedStyle = 'msys'
+  }
+  return cachedStyle
+}
+
+/** cwRsync treats `C:` as a remote host. Git's rsync wants `/c/...`. */
+export function toRsyncPath(input: string): string {
+  const style = rsyncPathStyle()
+  if (!style) return input
+  return windowsPathForRsync(input, style)
 }
 
 const PROGRESS_RE =

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Watch root
-        run: node --test scripts/test-watch-root.cjs
+        run: node --experimental-strip-types --test scripts/test-watch-root.cjs scripts/test-rsync-path.cjs
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
