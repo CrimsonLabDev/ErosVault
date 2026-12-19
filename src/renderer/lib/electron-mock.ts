@@ -160,6 +160,9 @@ const mockAPI = {
       return { status: 'complete', message: `(Mock) Restored ${req.snapshotId} into ${req.targetDir}` }
     },
   },
+  update: {
+    check: async () => ({ update: false as const }),
+  },
 }
 
 export function getElectronAPI() {

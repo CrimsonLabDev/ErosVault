@@ -8,6 +8,7 @@ import { appendHistory, readHistory, readConfig, writeConfig } from './persisten
 import { tryAcquireRun, releaseRun } from './run-registry'
 import { spawnRsyncProcess, attachRsyncListeners } from './rsync-process'
 import { encryptDirectory, listSnapshots, restoreSnapshot } from '../utils/restic'
+import { updateStatus } from './updateNotice'
 import type { RestoreRequest } from '../renderer/lib/types'
 
 const activeProcesses = new Map<string, ChildProcess>()
@@ -210,6 +211,10 @@ ipcMain.handle('vault:snapshots', async (_event, req: { repository: string; pass
 
 ipcMain.handle('vault:restore', async (_event, req: RestoreRequest) => {
   return restoreSnapshot(req.repository, req.passwordFile, req.snapshotId, req.targetDir)
+})
+
+ipcMain.handle('update:check', async () => {
+  return updateStatus()
 })
 
 ipcMain.handle('backup:get-history', async (): Promise<BackupRecord[]> => {

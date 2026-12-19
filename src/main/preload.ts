@@ -50,6 +50,9 @@ export interface ElectronAPI {
     snapshots: (repository: string, passwordFile: string) => Promise<ResticSnapshot[]>
     restore: (req: RestoreRequest) => Promise<RestoreResult>
   }
+  update: {
+    check: () => Promise<{ update: false } | { update: true; version: string; url: string }>
+  }
 }
 
 contextBridge.exposeInMainWorld('electronAPI', {
@@ -103,5 +106,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     snapshots: (repository: string, passwordFile: string) =>
       ipcRenderer.invoke('vault:snapshots', { repository, passwordFile }),
     restore: (req: RestoreRequest) => ipcRenderer.invoke('vault:restore', req),
+  },
+  update: {
+    check: () => ipcRenderer.invoke('update:check'),
   },
 } satisfies ElectronAPI)

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { getElectronAPI } from '@/lib/electron-mock'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
@@ -19,6 +20,7 @@ const NAV_LINKS = [
 export function Layout({ children }: Props) {
   const { pathname } = useRouter()
   const [mounted, setMounted] = useState(false)
+  const [update, setUpdate] = useState<{ version: string; url: string } | null>(null)
   const scheduledNotification = useBackupStore((s) => s.scheduledNotification)
   const clearNotification = () => useBackupStore.setState({ scheduledNotification: null })
 
@@ -26,6 +28,16 @@ export function Layout({ children }: Props) {
     setMounted(true)
     document.documentElement.classList.add('dark')
     document.documentElement.style.colorScheme = 'dark'
+    const dismissKey = 'update-banner-dismissed'
+    getElectronAPI()
+      .update.check()
+      .then((result: { update: boolean; version?: string; url?: string }) => {
+        if (!result.update || !result.version || !result.url) return
+        if (!result.url.startsWith('https://github.com/')) return
+        if (localStorage.getItem(dismissKey) === result.version) return
+        setUpdate({ version: result.version, url: result.url })
+      })
+      .catch(() => {})
   }, [])
 
   if (!mounted) {
@@ -43,6 +55,28 @@ export function Layout({ children }: Props) {
         <meta name="theme-color" content="#0a0612" />
       </Head>
       <div className="ev-cosmos min-h-screen">
+        {update && (
+          <div className="fixed bottom-5 left-1/2 z-50 flex max-w-md -translate-x-1/2 items-start gap-3 rounded-lg bg-[#1a2744] px-3.5 py-3 text-sm leading-snug text-[#e8eefc] shadow-lg">
+            <p>
+              A new version ({update.version}) is now available.{' '}
+              <a className="text-[#8eb6ff] underline" href={update.url} target="_blank" rel="noreferrer">
+                Update
+              </a>{' '}
+              for the latest features and improvements.
+            </p>
+            <button
+              type="button"
+              className="text-lg leading-none"
+              aria-label="Dismiss"
+              onClick={() => {
+                localStorage.setItem('update-banner-dismissed', update.version)
+                setUpdate(null)
+              }}
+            >
+              ×
+            </button>
+          </div>
+        )}
         {/* Header */}
         <header className="border-b border-nebula-600/20 bg-void-900/70 backdrop-blur-md shadow-glow-sm">
           <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -67,7 +101,7 @@ export function Layout({ children }: Props) {
                 <p className="text-[10px] uppercase tracking-[0.2em] text-nebula-400/80">Cosmic backup · Empress edition</p>
               </div>
             </div>
-            <span className="hidden sm:inline text-xs text-nebula-400/70 font-mono">v0.2</span>
+            <span className="hidden sm:inline text-xs text-nebula-400/70 font-mono">v0.2.1</span>
           </div>
         </header>
 
